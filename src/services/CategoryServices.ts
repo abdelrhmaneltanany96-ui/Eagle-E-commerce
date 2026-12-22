@@ -21,7 +21,7 @@ class categoryServices {
 
     }
 
-    async GetSpecificCategory(categortid:string): Promise<Category>{
+    async GetSpecificCategory(categortid:string): Promise<{ data: Category }>{
 
         const response = await fetch(this.#BaseUrl + '/api/v1/categories/' + categortid , {
             headers: {

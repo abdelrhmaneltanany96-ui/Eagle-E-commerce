@@ -16,15 +16,18 @@ export default async function Page({
     const specificResponse = await CategoryServices.GetSpecificCategory(categoryid);
     const category = specificResponse.data;
 
-    const products = await productServices.getProducts();
-    const filteredProducts = products.filter(
-        (product) => product.category._id === specificResponse.data._id
-    );
-
 
     if (!category) {
         notFound();
     }
+
+    const products = await productServices.getProducts();
+    const filteredProducts = products.filter(
+        (product) => product.category._id === category._id
+    );
+
+
+    
 
     return (
         <main className="min-h-screen bg-[#fafaf8] py-12">
