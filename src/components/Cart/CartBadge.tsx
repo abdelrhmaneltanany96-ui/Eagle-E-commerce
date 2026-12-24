@@ -4,13 +4,29 @@ import { useEffect, useState } from "react";
 import { CartService } from "@/services/CartServices";
 import { CART_UPDATED } from "@/lib/cartEvents";
 
+import { useSession } from "next-auth/react";
+
 export default function CartBadge() {
   const [cartCount, setCartCount] = useState(0);
+  const { data: session, status } = useSession();
 
   useEffect(() => {
     async function getCartCount() {
-        const response = await CartService.getLoggedUserCart();
-        setCartCount(response.data.products.length);
+      if (status !== "authenticated" || !session?.accessToken) {
+        return;
+      }
+
+      try {
+        const response = await CartService.getLoggedUserCart(
+          session.accessToken
+        );
+
+        if (response.data?.products) {
+          setCartCount(response.data.products.length);
+        }
+      } catch (error) {
+        console.error("Failed to get cart count:", error);
+      }
     }
 
     getCartCount();
@@ -25,7 +41,7 @@ export default function CartBadge() {
     return () => {
       window.removeEventListener(CART_UPDATED, handleCartUpdate);
     };
-  }, []);
+  }, [status, session?.accessToken]);
 
   if (cartCount === 0) return null;
 

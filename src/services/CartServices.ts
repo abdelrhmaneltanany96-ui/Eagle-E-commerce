@@ -4,14 +4,13 @@ import { CartResponse } from "@/interfaces/CartResponse";
 class cartService {
 
     #BaseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-    #token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjNkNWE4NDMyNDI0MDAxMmQxM2M4NSIsIm5hbWUiOiJNb2FheiBOYXNzZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc5NzUxMDYwMywiZXhwIjoxODA1Mjg2NjAzfQ.C4Gpi3OT42iDs0c_gzHOr_EF74FW4zawJOYyXUFHRls"
 
-    async addProductToCart(productId: string): Promise<CartResponse> {
+    async addProductToCart(productId: string , accessToken: string): Promise<CartResponse> {
 
         const response = await fetch(this.#BaseUrl + '/api/v2/cart', {
             method: 'POST',
             headers: {
-                token: this.#token,
+                token: accessToken,
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({ productId })
@@ -22,10 +21,10 @@ class cartService {
     }
 
 
-    async getLoggedUserCart(): Promise<CartResponse>{
+    async getLoggedUserCart(accessToken: string): Promise<CartResponse>{
         const response = await fetch(this.#BaseUrl + "/api/v2/cart" , {
             headers:{
-                token : this.#token
+                token: accessToken,
             }
         })
 
@@ -35,11 +34,11 @@ class cartService {
 
 
 
-    async removeProductFromCart(productId: string): Promise<CartResponse>{
+    async removeProductFromCart(productId: string , accessToken: string): Promise<CartResponse>{
         const response = await fetch(this.#BaseUrl + "/api/v2/cart/" + productId , {
             method: 'DELETE' ,
             headers:{
-                token : this.#token
+                token: accessToken,
             }
         })
         const removeResponse = await response.json();
@@ -48,11 +47,11 @@ class cartService {
     }
 
 
-    async clearCart(): Promise<CartResponse>{
+    async clearCart(accessToken: string): Promise<CartResponse>{
         const response = await fetch(this.#BaseUrl + "/api/v2/cart/" , {
             method: 'DELETE' ,
             headers:{
-                token : this.#token
+                token: accessToken,
             }
         })
         const clearResponse = await response.json();
@@ -60,11 +59,11 @@ class cartService {
 
     }
 
-    async updateQuantity(productId: string , count :number): Promise<CartResponse>{
+    async updateQuantity(productId: string , count :number ,accessToken: string): Promise<CartResponse>{
         const response = await fetch(this.#BaseUrl + "/api/v2/cart/" + productId , {
             method: 'PUT' ,
             headers: {
-                token: this.#token,
+                token: accessToken,
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({ count })
@@ -73,9 +72,6 @@ class cartService {
         return updateResponse;
 
     }
-
-    
-
 
 
 }

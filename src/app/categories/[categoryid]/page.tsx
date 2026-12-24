@@ -106,7 +106,7 @@ export default async function Page({
                         </p>
                     </div>
                     {filteredProducts.length > 0 ? (
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 justify-items-center sm:justify-items-stretch">
                             {filteredProducts.map((product) => (
                                 <ProductCard key={product.id} {...product} />
                             ))}

@@ -18,6 +18,9 @@ interface OrdersPageProps {
 }
 
 export default function OrdersPage({ orders }: OrdersPageProps) {
+    console.log("orders =", orders);
+    console.log("isArray =", Array.isArray(orders));
+
     const totalSpent = orders.reduce(
         (total, order) => total + order.totalOrderPrice,
         0
@@ -26,6 +29,7 @@ export default function OrdersPage({ orders }: OrdersPageProps) {
     const pendingOrders = orders.filter(
         (order) => !order.isDelivered
     ).length;
+
 
 
     return (
@@ -152,8 +156,8 @@ export default function OrdersPage({ orders }: OrdersPageProps) {
                                         <div className="flex flex-wrap gap-2">
                                             <span
                                                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ${order.isPaid
-                                                        ? "bg-[#edf5e9] text-[#63893d]"
-                                                        : "bg-[#fff4e5] text-[#b7791f]"
+                                                    ? "bg-[#edf5e9] text-[#63893d]"
+                                                    : "bg-[#fff4e5] text-[#b7791f]"
                                                     }`}
                                             >
                                                 {order.isPaid ? "Paid" : "Unpaid"}
@@ -161,8 +165,8 @@ export default function OrdersPage({ orders }: OrdersPageProps) {
 
                                             <span
                                                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ${order.isDelivered
-                                                        ? "bg-[#edf5e9] text-[#63893d]"
-                                                        : "bg-[#fff4e5] text-[#b7791f]"
+                                                    ? "bg-[#edf5e9] text-[#63893d]"
+                                                    : "bg-[#fff4e5] text-[#b7791f]"
                                                     }`}
                                             >
                                                 {order.isDelivered ? "Delivered" : "Processing"}

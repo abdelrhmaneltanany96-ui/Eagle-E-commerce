@@ -17,18 +17,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { notifyCartUpdated } from "@/lib/cartEvents";
+import { useSession } from "next-auth/react";
 
 
 
 export default function InnerCart({ cartResponse }: { cartResponse: CartResponse }) {
+    const { data: session } = useSession();
     const [innerResponse, setInnerResponse] = useState<CartResponse>(cartResponse)
     const router = useRouter();
     // const [products, setProducts] = useState(cartResponse.data.products);
     const [isClearing, setIsClearing] = useState(false)
 
     async function removeItem(productId: string) {
-
-        const response = await CartService.removeProductFromCart(productId)
+        if (!session?.accessToken) return;
+        const response = await CartService.removeProductFromCart(productId, session.accessToken)
         setInnerResponse(response)
         notifyCartUpdated(response.data.products.length);
         // router.refresh()
@@ -39,14 +41,17 @@ export default function InnerCart({ cartResponse }: { cartResponse: CartResponse
 
 
     async function updateQuantity(productId: string, count: number) {
-        const response = await CartService.updateQuantity(productId, count)
+        if (!session?.accessToken) return;
+
+        const response = await CartService.updateQuantity(productId, count, session.accessToken);
         setInnerResponse(response)
         notifyCartUpdated(response.data.products.length);
     }
 
     async function clearCart() {
         setIsClearing(true)
-        const response = await CartService.clearCart()
+        if (!session?.accessToken) return;
+        const response = await CartService.clearCart(session.accessToken);
         setInnerResponse(response)
         notifyCartUpdated(response.data.products.length);
         setIsClearing(false)

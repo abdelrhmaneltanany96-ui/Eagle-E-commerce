@@ -14,6 +14,7 @@ import { useRef, useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { orderServices } from "../../services/OrderServices";
+import { useSession } from "next-auth/react";
 
 const fieldStyle =
   "w-full rounded-xl border border-[#d7ded3] bg-white py-3 pr-4 pl-11 text-base outline-none transition-colors placeholder:text-[#838a82] focus:border-[#63893d] focus:ring-3 focus:ring-[#63893d]/15 sm:text-sm";
@@ -26,6 +27,7 @@ const buttonStyle =
 
 
 export default function ShippingAddressForm({ cartId }: { cartId: string }) {
+  const { data: session } = useSession();
 
   const [address, setAddress] = useState({ city: "", phone: "", details: "" });
   const [reviewing, setReviewing] = useState(false);
@@ -63,17 +65,39 @@ export default function ShippingAddressForm({ cartId }: { cartId: string }) {
       setIsOrdering(true);
       setOrderError("");
 
-      if (paymentMethod === "card") {
-        const response = await orderServices.createOrder(cartId, address);
+      const accessToken = session?.accessToken;
 
-        location.href = response.session.url;
+      if (!accessToken) {
+        throw new Error("Please sign in again.");
+      }
+
+      if (paymentMethod === "card") {
+        const response = await orderServices.createOrder(
+          cartId,
+          address,
+          accessToken
+        );
+
+        if (!response?.session?.url) {
+          throw new Error("Unable to create checkout session.");
+        }
+
+        window.location.href = response.session.url;
+
       } else {
-        const response = await orderServices.createCashOrder(cartId, address);
+        const response = await orderServices.createCashOrder(
+          cartId,
+          address,
+          accessToken
+        );
 
         if (response.status === "success") {
-          location.href = `/allorders/${response.data._id}`;
+          window.location.href = `/allorders/${response.data._id}`;
+        } else {
+          throw new Error("Unable to place cash order.");
         }
       }
+
     } catch (error) {
       console.error(error);
 
@@ -82,6 +106,7 @@ export default function ShippingAddressForm({ cartId }: { cartId: string }) {
           ? error.message
           : "Something went wrong"
       );
+
     } finally {
       setIsOrdering(false);
     }

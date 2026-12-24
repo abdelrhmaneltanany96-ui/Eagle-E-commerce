@@ -2,6 +2,9 @@ import { orderServices } from "@/services/OrderServices";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react"
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 interface OrderDetailsPageProps {
     params: Promise<{
@@ -19,10 +22,19 @@ type itemType = {
 export default async function OrderDetailsPage({ params }: OrderDetailsPageProps) {
 
     const { orderid } = await params;
-    const userid = "6b23d5a84324240012d13c85";
-    const orders = await orderServices.getUserOrders(userid);
 
-    const order = orders.find((item: { _id: string }) => item._id === orderid
+    const session = await getServerSession(authOptions);
+
+    if (!session?.accessToken || !session.user?.id) {
+        redirect("/auth/signin");
+    }
+
+    const orders = await orderServices.getUserOrders(
+        session.user.id,
+        session.accessToken
+    );
+    const order = orders.find(
+        (item: { _id: string }) => item._id === orderid
     );
 
     if (!order) {
