@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import  { useState } from 'react'
 import { Button } from '../ui/button'
 import { Loader2, ShoppingCart } from 'lucide-react'
 import { toast } from '../ui/toast';

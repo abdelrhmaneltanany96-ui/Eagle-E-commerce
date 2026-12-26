@@ -86,7 +86,7 @@ export default function Home() {
             <div className="mt-9">
 
               <a
-                href="#categories"
+                href="/products"
                 className="group inline-flex items-center gap-8 rounded-full bg-[#20322a] px-7 py-4 text-sm font-medium text-white transition-all hover:bg-[#63893d]"
               >
                 Explore Collection
@@ -157,7 +157,7 @@ export default function Home() {
               </p>
 
               <a
-                href="#categories"
+                href="/products"
                 className="mt-3 inline-flex items-center gap-2 text-xs text-[#d0ed98] hover:text-white"
               >
                 Discover product
@@ -224,7 +224,7 @@ export default function Home() {
                 id="categories-title"
                 className="text-3xl font-semibold tracking-[-0.055em] sm:text-5xl"
               >
-                Explore by category.
+                Our Categories.
               </h2>
 
             </div>
@@ -311,7 +311,7 @@ export default function Home() {
             </p>
 
             <a
-              href="#categories"
+              href="/products"
               className="mt-8 inline-flex items-center gap-6 rounded-full bg-[#d0ed98] px-6 py-4 text-xs font-semibold text-[#20322a] transition-colors hover:bg-white"
             >
               Discover the essentials

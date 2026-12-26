@@ -3,6 +3,7 @@ import CartBadge from "../../Cart/CartBadge";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import { useState } from "react";
 
 
 const links = [
@@ -32,6 +33,7 @@ const links = [
 
 export default function Navbar() {
   const { data: session, status } = useSession();
+  const [isOpen, setIsOpen] = useState(false);
   const isLoggedIn = status === "authenticated";
   const pathname = usePathname();
   return (
@@ -96,35 +98,47 @@ export default function Navbar() {
             })}
         </nav>
 
-        <div className="flex gap-4">
-          {status !== "loading" && (
+        <div className="relative flex items-center gap-4">
+          {status === "authenticated" ? (
             <>
-              {!isLoggedIn ? (
-                <>
-                  <Link
-                    href="/auth/signup"
-                    className="flex items-center gap-2 rounded-full border border-[#d9dfd3] px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-[#eaf1e0]"
-                  >
-                    SignUp
-                  </Link>
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex size-10 items-center justify-center rounded-full bg-[#1d2c26] text-lg font-bold uppercase text-[#ceec9b] ring-2 ring-[#d9dfd3] transition hover:ring-[#63893d]"
+              >
+                {session?.user?.name?.charAt(0) || "U"}
+              </button>
 
-                  <Link
-                    href="/auth/signin"
-                    className="flex items-center gap-2 rounded-full border border-[#d9dfd3] px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-[#eaf1e0]"
+              {isOpen && (
+                <div className="absolute right-0 top-14 z-50 w-56 overflow-hidden rounded-xl border border-[#e5e7df] bg-white shadow-lg">
+
+                  <div className="border-b border-[#e5e7df] px-4 py-3">
+                    <p className="text-sm font-bold text-[#1d2c26]">
+                      {session?.user?.name}
+                    </p>
+
+                    <p className="mt-1 truncate text-xs text-gray-500">
+                      {session?.user?.email}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => signOut({ callbackUrl: "/auth/signin" })}
+                    className="w-full border-t border-[#e5e7df] px-4 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50"
                   >
-                    SignIn
-                  </Link>
-                </>
-              ) : (
-                <button
-                  onClick={() => signOut({ callbackUrl: "/auth/signin" })}
-                  className="flex items-center gap-2 rounded-full border border-[#d9dfd3] px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-[#eaf1e0]"
-                >
-                  SignOut
-                </button>
+                    Log Out
+                  </button>
+
+                </div>
               )}
             </>
-          )}
+          ) : status === "unauthenticated" ? (
+            <Link
+              href="/auth/signin"
+              className="rounded-full bg-[#1d2c26] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#63893d]"
+            >
+              Sign In
+            </Link>
+          ) : null}
         </div>
 
       </header>

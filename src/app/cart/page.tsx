@@ -2,19 +2,16 @@ import { CartService } from '@/services/CartServices'
 import InnerCart from './innerCart';
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import LoginRequired from '../auth/LoginRequired';
 
 
 export default async function Cart() {
 
   const session = await getServerSession(authOptions);
 
-
-  console.log("SERVER SESSION:", session);
-  console.log("ACCESS TOKEN:", session?.accessToken);
-
   
   if (!session?.accessToken) {
-    return <div>Please login first</div>;
+    return <LoginRequired />;
   }
 
   const cartResponse = await CartService.getLoggedUserCart(

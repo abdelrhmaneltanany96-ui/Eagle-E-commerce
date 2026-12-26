@@ -5,18 +5,15 @@ import { orderServices } from "@/services/OrderServices";
 import OrdersPage from "./arderedPage";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import LoginRequired from "../auth/LoginRequired";
 
 export default async function Orders() {
 
   const session = await getServerSession(authOptions);
 
   if (!session?.accessToken) {
-    return <div>Please sign in to view your orders.</div>;
-  }
-
-  console.log("SESSION USER:", session.user);
-  console.log("USER ID:", session.user?.id);
-  console.log("USER EMAIL:", session.user?.email);
+  return <LoginRequired />;
+}
 
   const userId = session.user?.id;
 
@@ -28,12 +25,7 @@ export default async function Orders() {
     userId,
     session.accessToken
   );
-
-  console.log("ORDERS:", orders);
-
-  if (!Array.isArray(orders)) {
-    return <div>Failed to load orders.</div>;
-  }
+  
 
   if (orders.length === 0) {
     return (
