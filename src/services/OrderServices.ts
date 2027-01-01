@@ -17,10 +17,10 @@ class OrderServices {
 
     #BaseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
-    async createOrder(cartid: string,shippingAddress: ShippingAddress,accessToken: string): Promise<OrderResponse> {
+    async createOrder(cartid: string,shippingAddress: ShippingAddress,accessToken: string , origin: string): Promise<OrderResponse> {
 
         const response = await fetch(
-            this.#BaseUrl + "/api/v1/orders/checkout-session/" + cartid + "?url=http://localhost:3000",
+            this.#BaseUrl + "/api/v1/orders/checkout-session/" + cartid + "?url=" + origin,
             {
                 method: "POST",
                 headers: {

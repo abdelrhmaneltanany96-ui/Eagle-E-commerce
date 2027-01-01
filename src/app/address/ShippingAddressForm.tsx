@@ -69,6 +69,7 @@ export default function ShippingAddressForm({ cartId }: { cartId: string }) {
       setOrderError("");
 
       const accessToken = session?.accessToken;
+      const origin = window.location.origin;
 
       if (!accessToken) {
         throw new Error("Please sign in again.");
@@ -79,6 +80,7 @@ export default function ShippingAddressForm({ cartId }: { cartId: string }) {
           cartId,
           address,
           accessToken
+          ,origin
         );
 
         if (!response?.session?.url) {
